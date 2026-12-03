@@ -25,7 +25,7 @@ function polygon(ctx, x1, y1, x2, y2, x3, y3, x4, y4, color) {
   ctx.closePath(); ctx.fill();
 }
 
-export function drawSky(ctx, w, h, circuit, skyOffset, time) {
+export function drawSky(ctx, w, h, circuit, skyOffset, time, moonX = 0.705) {
   const horizon = h * 0.52;
   const sky = ctx.createLinearGradient(0, 0, 0, horizon);
   sky.addColorStop(0, circuit.sky[0]);
@@ -66,7 +66,7 @@ export function drawSky(ctx, w, h, circuit, skyOffset, time) {
   }
 
   // moon with halo
-  const mx = w * 0.705, my = h * 0.13, mr = h * 0.045;
+  const mx = w * moonX, my = h * 0.13, mr = h * 0.045;
   const halo = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 4.2);
   halo.addColorStop(0, 'rgba(220,240,255,0.35)'); halo.addColorStop(1, 'rgba(220,240,255,0)');
   ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(mx, my, mr * 4.2, 0, Math.PI * 2); ctx.fill();
@@ -315,6 +315,7 @@ export function renderRace(ctx, state, width, height) {
   const speedPct = player.speed / (SEGMENT_LENGTH * 62);
   drawCar(ctx, player, width / 2, height - height * 0.045 + bounce, width * 0.265, {
     steer: player.steer || 0,
+    angle: player.drifting ? (player.steer || 1) * -0.055 : 0,
     braking: state.input.down,
     boost: player.boost > 0.05 || player.nitroOn,
     trails: speedPct > 0.55, trailLen: 0.3 + speedPct * 0.7,
