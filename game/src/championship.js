@@ -21,7 +21,7 @@ function panel(ctx, x, y, w, h, alpha = 0.66) {
 }
 
 export function drawMenu(ctx, state, width, height) {
-  drawSky(ctx, width, height, CIRCUITS[0], state.time * 6, state.time);
+  drawSky(ctx, width, height, CIRCUITS[0], state.time * 6, state.time, 0.935);
   ctx.fillStyle = '#071426'; ctx.fillRect(0, height * 0.52, width, height * 0.48);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffb03a'; ctx.font = '800 19px system-ui, sans-serif';
@@ -99,7 +99,7 @@ export function drawCountdown(ctx, state, width, height) {
 }
 
 export function drawResults(ctx, state, width, height) {
-  ctx.fillStyle = 'rgba(4,9,18,0.84)'; ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = 'rgba(4,9,18,0.94)'; ctx.fillRect(0, 0, width, height);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const finalRound = state.round >= CIRCUITS.length - 1;
   ctx.fillStyle = '#ffb03a'; ctx.font = '800 19px system-ui, sans-serif';
