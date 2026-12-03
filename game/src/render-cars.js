@@ -13,6 +13,7 @@ export function drawCar(ctx, racer, cx, baseY, w, opts = {}) {
   const lean = (opts.steer || 0) * w * 0.035 + (racer.drifting ? (opts.steer || 1) * w * 0.05 : 0);
   ctx.save();
   ctx.translate(cx, baseY);
+  if (opts.angle) ctx.rotate(opts.angle);
 
   // contact shadow + light pool
   ctx.fillStyle = 'rgba(2,6,16,0.55)';
